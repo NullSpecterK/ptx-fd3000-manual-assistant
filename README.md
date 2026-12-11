@@ -1,8 +1,7 @@
 # PowerTech Solutions — Assistente técnico para PTX-FD3000
 
-**Autor:** Kaiky Yoshio Ono Marins  
-**Portfólio:** [kaikysec.vercel.app](https://kaikysec.vercel.app/)  
-**Categoria:** Python · Streamlit · RAG · Suporte técnico  
+**GitHub:** [NullSpecterK](https://github.com/NullSpecterK)
+**Categoria:** Python · Streamlit · RAG · Suporte técnico
 **Status:** Protótipo de estudo
 
 ## Visão geral
@@ -49,5 +48,3 @@ Nunca publique chaves de acesso ou arquivos `.env`.
 - Aplicação de RAG a um manual técnico específico.
 - Integração de busca semântica com um modelo de linguagem.
 - Organização de uma interface de consulta para um domínio técnico.
-
-© 2026 Kaiky Yoshio Ono Marins.
