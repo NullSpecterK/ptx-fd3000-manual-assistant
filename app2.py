@@ -9,7 +9,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
+from evidence import answer, INSTRUCTION
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings, ChatNVIDIA
 
@@ -172,13 +172,12 @@ Contexto (extraído do manual técnico):
 Pergunta do técnico: {question}
 Resposta do engenheiro especialista:
 """
-prompt = ChatPromptTemplate.from_template(template_prompt)
+prompt = ChatPromptTemplate.from_template(template_prompt + INSTRUCTION)
 
 # Criação do Pipeline RAG (LangChain Expression Language - LCEL)
 if retriever is not None and llm is not None:
     rag_chain = (
-        {"context": retriever, "question": RunnablePassthrough()}
-        | prompt
+        prompt
         | llm
         | StrOutputParser()
     )
@@ -245,7 +244,7 @@ avatares = {"assistant": "⚙️", "user": "🧑‍🔧"}
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"], avatar=avatares.get(message["role"])):
-        st.write(message["content"])
+        st.text(message["content"])
 
 # ---------------------------------------------------------
 # 11. Fluxo de Interação: Entrada do Usuário e Resposta da IA
@@ -257,11 +256,6 @@ if prompt_usuario := st.chat_input("Ex: O que significa o alarme E004?"):
 
     with st.chat_message("assistant", avatar=avatares["assistant"]):
         with st.spinner("🔧 Consultando manual técnico..."):
-            try:
-                resposta = rag_chain.invoke(prompt_usuario)
-                st.write(resposta)
-                st.session_state.messages.append({"role": "assistant", "content": resposta})
-            except Exception as e:
-                erro_msg = f"⚠️ Erro ao processar a requisição na API da NVIDIA: {e}"
-                st.error(erro_msg)
-                st.session_state.messages.append({"role": "assistant", "content": erro_msg})
+            resposta = answer(prompt_usuario, retriever, rag_chain)
+            st.text(resposta)
+            st.session_state.messages.append({"role": "assistant", "content": resposta})

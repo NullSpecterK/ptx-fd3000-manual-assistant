@@ -48,3 +48,5 @@ Nunca publique chaves de acesso ou arquivos `.env`.
 - Aplicação de RAG a um manual técnico específico.
 - Integração de busca semântica com um modelo de linguagem.
 - Organização de uma interface de consulta para um domínio técnico.
+
+Use apenas documentos com autorização para processamento externo. Os trechos recuperados são enviados ao provedor. A verificação confirma a presença literal do trecho, sem garantir a interpretação. Execute python -m unittest para os testes locais.
